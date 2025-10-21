@@ -1,0 +1,27 @@
+
+const mongoose = require('mongoose')
+const Schema = mongoose.Schema
+
+const categorySchema = new Schema(
+  {
+    name: { 
+        type: String,
+         required: true 
+        },
+    slug: { 
+        type: String, 
+        required: true, 
+        unique: true 
+    },
+    isDeleted: { 
+        type: Boolean, 
+        default: false 
+    },
+  },
+  { timestamps: true }
+);
+
+
+const categoryModel = mongoose.model("Category", categorySchema);
+module.exports =  categoryModel
+

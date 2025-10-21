@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../layouts/head') %>
+</head>
+<body>
+  <%- include('../layouts/header') %>
+
+  <div class="container my-5">
+    <h2>Edit Product</h2>
+
+    <!-- Flash message -->
+ <% if (message && message.length > 0) { %>
+  <div class="alert <%= message[0].includes('successfully') ? 'alert-success' : 'alert-danger' %>">
+    <%= message[0] %>
+  </div>
+<% } %>
+
+    <form action="/admin/products/edit/<%= product._id %>" method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label for="name" class="form-label">Product Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="<%= product.name %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select class="form-select" id="category" name="category" required>
+          <% categories.forEach(c => { %>
+            <option value="<%= c._id %>" <%= (product.category && product.category.toString() === c._id.toString()) ? 'selected' : '' %>>
+              <%= c.name %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="4"><%= product.description %></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Current Image</label><br>
+        <% if (product.image) { %>
+          <img src="/uploads/<%= product.image %>" class="img-thumbnail" style="width:150px;height:150px;object-fit:cover">
+        <% } else { %>
+          <p>No image uploaded</p>
+        <% } %>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Replace Image</label>
+        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Update Product</button>
+      <a href="/admin/products" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+
+  <%- include('../layouts/footer') %>
+</body>
+</html>

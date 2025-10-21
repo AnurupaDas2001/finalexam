@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('../layouts/head') %></head>
+<body>
+<%- include('../layouts/header') %>
+
+<div class="container my-5">
+  <h2>Admin Dashboard</h2>
+  <% if (message && message.length > 0) { %>
+    <div class="alert alert-info"><%= message %></div>
+  <% } %>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card text-center p-3 shadow-sm">
+        <h5>Total Products</h5>
+        <h3><%= totalProducts %></h3>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center p-3 shadow-sm">
+        <h5>Total Categories</h5>
+        <h3><%= totalCategories %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <a href="/admin/products" class="btn btn-primary">Manage Products</a>
+    <a href="/admin/categories" class="btn btn-secondary">Manage Categories</a>
+  </div>
+</div>
+
+<%- include('../layouts/footer') %>
+</body>
+</html>

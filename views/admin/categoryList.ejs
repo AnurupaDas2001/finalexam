@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../layouts/head') %>
+</head>
+<body>
+  <%- include('../layouts/header') %>
+  
+  <div class="container my-5">
+    <h2>Categories</h2>
+    <a href="/admin/categories/add" class="btn btn-primary mb-3">Add Category</a>
+
+    <% if (message && message.length > 0) { %>
+      <div class="alert alert-info"><%= message %></div>
+    <% } %>
+
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Slug</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% data.forEach(cat => { %>
+          <tr>
+            <td><%= cat.name %></td>
+            <td><%= cat.slug %></td>
+            <td>
+              <a href="/admin/categories/edit/<%= cat._id %>" class="btn btn-success btn-sm">Edit</a>
+              <a href="/admin/categories/soft-delete/<%= cat._id %>" class="btn btn-warning btn-sm">Soft Delete</a>
+              <a href="/admin/categories/delete/<%= cat._id %>" class="btn btn-danger btn-sm">Delete Permanently</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../layouts/footer') %>
+</body>
+</html>
